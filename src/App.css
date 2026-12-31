@@ -1,0 +1,243 @@
+@font-face {
+  font-family: 'Dancing Script';
+  font-weight: 600;
+  font-display: block;
+  src: url('./assets/dancing-script.woff2') format('woff2');
+}
+
+/* Text that writes itself on, left to right. Use: className="handwritten" */
+.handwritten {
+  --write-time: 3s; /* bigger = slower */
+
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 0.2em;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  font-size: clamp(28px, 8vw, 84px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+
+  mask-image: linear-gradient(to right, #000 50%, transparent 54%);
+  mask-size: 220% 100%;
+  mask-repeat: no-repeat;
+  mask-position: 0 0;
+  animation: handwrite var(--write-time) ease-in-out 0.3s backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes handwrite {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+
+/* Smaller version for paragraphs: wraps, and writes one line at a time.
+   Starts after the title finishes. Use: className="handwritten-p" */
+.handwritten-p {
+  --write-time: 6s; /* bigger = slower */
+  --write-delay: 3.3s; /* how long to wait before starting */
+
+  /* inline makes the reveal run through each line in turn */
+  display: inline;
+  padding: 0 0.2em;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.6;
+  letter-spacing: 0;
+
+  color: transparent;
+  background-image: linear-gradient(to right, var(--text) 50%, transparent 52%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: handwrite-p var(--write-time) linear var(--write-delay) backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes handwrite-p {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Big pink-to-blue button that gently grows and shrinks.
+   Use: className="handwritten-button" */
+.handwritten-button {
+  --pulse-time: 0.9s; /* bigger = slower */
+  --pulse-size: 1.1; /* how big it grows: 1.1 = 10% bigger */
+  --appear-delay: 9.3s; /* when it shows up: right after the paragraph finishes */
+
+  display: block;
+  margin: 56px auto;
+  padding: 0.5em 1.4em;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.3;
+  color: #ffffff;
+  background: linear-gradient(to right, #ec4899, #3b82f6);
+  box-shadow: 0 10px 28px rgba(131, 24, 67, 0.3);
+  cursor: pointer;
+  animation:
+    appear 0.8s ease-out var(--appear-delay) backwards,
+    pulse var(--pulse-time) ease-in-out calc(var(--appear-delay) + 0.8s) infinite alternate;
+
+  /* hold still and brighten when the mouse is over it */
+  &:hover {
+    animation-play-state: running, paused;
+    filter: brightness(1.08);
+  }
+  &:focus-visible {
+    outline: 4px solid #1d4ed8;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    visibility: hidden; /* so it cannot be clicked before it shows */
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--pulse-size));
+  }
+}
+
+/* ---------- Recipe submission form ---------- */
+
+/* The white card. Use on the <form> */
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-sizing: border-box;
+  width: min(720px, 100% - 32px);
+  margin: 0 auto 64px;
+  padding: clamp(20px, 5vw, 44px);
+  border-radius: 28px;
+  text-align: left;
+  color: #500724;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(131, 24, 67, 0.18);
+
+  input,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 2px solid #f9a8d4;
+    border-radius: 14px;
+    font: inherit;
+    color: inherit;
+    background: #fff7fb;
+  }
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 1px;
+  }
+  input[type='file'] {
+    padding: 24px 16px;
+    border-style: dashed;
+    cursor: pointer;
+  }
+
+  .handwritten-button {
+    --appear-delay: 0s; /* no wait on the form */
+    margin: 12px auto;
+  }
+}
+
+/* One section: a label with its inputs under it */
+.recipe-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  > label,
+  > h2 {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: #db2777;
+  }
+}
+
+/* One ingredient or step, with its remove button beside it */
+.recipe-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Preview of the chosen photo */
+.recipe-photo {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Small buttons: add ingredient, add step, remove */
+.small-button {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  color: #9d174d;
+  background: #fce7f3;
+  cursor: pointer;
+
+  &:hover {
+    background: #fbcfe8;
+  }
+  &:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
